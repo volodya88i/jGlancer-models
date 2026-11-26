@@ -41,3 +41,43 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## 2 stems at High Quality (release `models-2`)
+
+| File | Stems | Size | SHA-256 |
+|---|---|---|---|
+| `mel_band_roformer.onnx` | vocals (the instrumental is the song less them) | 461,981,015 bytes | `06ff6a79e0cfa8fb535062d82b48f8a20463e66dfdcac4853e623e783e3998d0` |
+| `mel_band_roformer-full.onnx` | vocals (the instrumental is the song less them) | 918,412,650 bytes | `134b471a78cbd36755a8a48478ac34505adf98e8fbda26b9e164e53511f5a3a0` |
+
+This is Kimberley Jensen's Mel-Band RoFormer vocals model (https://huggingface.co/KimberleyJSN/melbandroformer; the
+architecture is Mel-Band RoFormer, Wang et al., 2023). Only the network is exported to ONNX: it takes each of the 60
+mel bands' STFT bins of an 8 s stereo piece (`bands`, float32 [1, 801, 7916]) and returns their complex vocals masks
+(`masks`, same shape); the STFT, the gathering of the bands, the averaging of the masks and the iSTFT run in the app.
+As above, the compact file stores the weights as float16 and computes in float32; the "-full" file keeps the original
+float32 weights.
+
+The model is released under the MIT license by Kimberley Jensen:
+
+```
+MIT License
+
+Copyright (c) Kimberley Jensen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
